@@ -1,0 +1,104 @@
+{
+  "projectType": "saas",
+  "projectName": "HabboCafe — HADOS Tournament Platform",
+  "projectDescription": "A full-stack web application for managing Habbo Hotel dice tournaments, featuring real-time leaderboards, role-based access control, and multi-group (Dado) tournament management powered by Firebase.",
+  "theme": "luma",
+  "primaryColor": "#747474",
+  "lightColor": "#0b0b0b",
+  "darkColor": "#b5b5b5",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "architecture"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/dados",
+              "concepts/roles",
+              "concepts/tournaments"
+            ]
+          },
+          {
+            "group": "User Guide",
+            "pages": [
+              "guides/registration",
+              "guides/leaderboard",
+              "guides/points"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "admin/global-admin",
+              "admin/dado-admin",
+              "admin/tournament-management"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Configuration",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": [
+              "configuration/firebase",
+              "configuration/environment",
+              "configuration/deployment"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/data-models",
+              "reference/firebase-collections",
+              "reference/role-permissions"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time leaderboards powered by Firebase Firestore live listeners",
+    "Role-based access control: Global Admin, Dado Admin, Intermediario, Jugador",
+    "Multi-group (Dado) tournament management with isolated leaderboards",
+    "Habbo avatar image integration via habbo.es imaging API",
+    "Tournament lifecycle management: create, configure, reset scores",
+    "Email/password authentication via Firebase Auth",
+    "Point management system with inline quick-add and modal bulk entry",
+    "Rank tracking with previous/current rank delta display",
+    "Paginated and searchable leaderboard views (list, grid, top modes)",
+    "Static file server with SPA routing fallback (server.js)"
+  ],
+  "publicApiSurface": [
+    "Firebase Auth: signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged",
+    "Firestore collection: users (HabboUser documents)",
+    "Firestore collection: dados (Dado tournament-group documents)",
+    "HabboUser interface: { id, username, email, points, previousRank, currentRank, avatarUrl, createdAt, role, dadoId? }",
+    "Dado interface: { id, name, code?, adminId?, adminEmail?, adminName?, createdAt, startDate?, endDate?, rules?, schedule?, totalPrize?, qualifyingCount? }",
+    "User roles: global_admin | dado_admin | intermediario | jugador",
+    "Habbo avatar URL: https://www.habbo.es/habbo-imaging/avatarimage?user={username}&direction=3&head_direction=3&gesture=std&size=m",
+    "handleCreateDado — creates a new Dado document in Firestore",
+    "handleAssignDadoAdmin — assigns a user as Dado Admin via batch write",
+    "handlePromoteRole — updates user role to intermediario or jugador",
+    "handleStartNewTournament — resets all scores to 0 and updates tournament dates",
+    "handleSaveTournamentConfig — saves totalPrize, qualifyingCount, rules, schedule to Dado document",
+    "handleCreateUser — manually inserts a Habbo player into a Dado's roster",
+    "handleAddPoints — adds or subtracts points from a selected user with rank recalculation",
+    "handleQuickAddPoints — inline quick-increment/decrement on leaderboard rows",
+    "npm run dev — starts Vite dev server",
+    "npm run build — TypeScript compile + Vite production build",
+    "npm run lint — runs Oxlint",
+    "node server.js — serves built SPA as static files"
+  ]
+}

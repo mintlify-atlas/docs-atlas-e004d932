@@ -1,0 +1,113 @@
+---
+title: "Navigating the HADOS Tournament Leaderboard"
+sidebarTitle: "Leaderboard"
+description: "Understand how to read, filter, and switch views on the HADOS leaderboard — including the podium, rank delta indicators, info tabs, and Dado switcher."
+---
+
+The HADOS leaderboard is the central screen you see after logging in. It displays every player registered in the currently active Dado, ranked from highest to lowest points. All data is kept in sync via Firestore real-time listeners, so the ranking you see always reflects the latest scores — there is no need to refresh the page.
+
+<Note>
+  Leaderboard data is streamed live via Firestore `onSnapshot` listeners. Any point change made by an Intermediario or Admin is reflected on every connected browser within seconds.
+</Note>
+
+## Switching Between Dados
+
+If your account is registered in more than one Dado (or you are a Global Administrator), a **"Ver Dado"** dropdown appears in the top navigation bar alongside the currently active Dado badge. Select any Dado from the dropdown to switch contexts — the leaderboard, info panel, and all admin tools immediately update to reflect that Dado's data.
+
+## Info Tabs
+
+Above the player list there is an information panel with three sub-tabs that display details about the active Dado's tournament.
+
+| Tab | Content |
+|---|---|
+| **Información** | Duration dates, number of qualifying players, total prize, and last-updated timestamp |
+| **Reglas** | Tournament rules configured by the Dado Admin (one rule per line) |
+| **Fecha y horarios** | Match schedule and important dates (one entry per line) |
+
+The **"Última Actualización"** value shown in the Información tab updates to *"hace unos instantes"* every time a point change is saved, giving players instant confirmation that scores are current.
+
+## Navigation Tabs (Left Panel)
+
+The horizontal tab bar beneath the navbar gives access to four sections:
+
+| Tab | Visible to | Purpose |
+|---|---|---|
+| **Torneo activo** | Everyone | The main leaderboard view |
+| **Intermediarios** | Everyone | Shows the Dado Admin and all Intermediarios for the active Dado |
+| **Panel Global** | `global_admin` only | Create Dados and assign Dado Admins |
+| **Panel Dado** | `dado_admin` and `global_admin` | Manage members, rules, and tournament dates |
+
+## View Modes
+
+The leaderboard supports three display modes, selectable from the **"Vista"** dropdown in the filter bar.
+
+<Tabs>
+  <Tab title="Top (Podium)">
+    The default view. The top three players are displayed as a podium:
+
+    - **Rank 1** — centre, tallest pedestal, gold trophy icon and gold text
+    - **Rank 2** — left, silver trophy
+    - **Rank 3** — right, bronze trophy
+
+    Players ranked 4–12 appear below the podium as avatar cards with their rank number and points. Players ranked 13 and beyond are shown in a compact two-column grid with a small avatar, username, and points.
+
+    This view is designed for broadcasting tournament standings on a shared screen.
+  </Tab>
+
+  <Tab title="List (Rows)">
+    A compact table layout showing every player as a row with four columns:
+
+    - **#** — current rank (top 3 highlighted in gold, silver, bronze)
+    - **Tend** — rank delta badge (see [Rank Delta Indicators](#rank-delta-indicators) below)
+    - **Usuario** — Habbo avatar thumbnail, username, and registration date
+    - **Puntos** — total points formatted with locale separators
+
+    If you have the `global_admin`, `dado_admin`, or `intermediario` role, an additional **Acciones** column appears with quick **+10** and **+50** point buttons on every row.
+  </Tab>
+
+  <Tab title="Grid (Cards)">
+    Each player is shown as a card in a responsive grid. Each card displays:
+
+    - Current rank badge (top-left)
+    - Rank delta indicator (top-right)
+    - Full-body Habbo avatar image
+    - Username
+    - Points in a gold badge
+
+    When you have point-management permissions, each card also shows four quick-action buttons: **+10**, **+50**, **-10**, and **-50**.
+  </Tab>
+</Tabs>
+
+## Rank Delta Indicators
+
+Every player row and card includes a small badge showing how their rank has changed since the last score update. HADOS compares the stored `previousRank` with the current `currentRank` and displays one of three states:
+
+| Badge | Meaning |
+|---|---|
+| Green chevron-up + number | Player moved **up** that many positions |
+| Red chevron-down + number | Player **dropped** that many positions |
+| Grey minus | Rank is **unchanged** |
+
+The delta value is calculated as `previousRank − currentRank`. A positive result means the player climbed the table.
+
+## Searching and Filtering
+
+A **"Buscar usuario…"** search box at the top of the leaderboard filters the player list in real time as you type. The filter is case-insensitive and matches any part of the username. Only players whose username contains the search string are shown; pagination is recalculated automatically against the filtered set.
+
+## Pagination
+
+Use the **"Cantidad"** selector (options: 10, 20, 50) to control how many players are shown per page. The default is 20. Navigation arrows and numbered page buttons appear below the list whenever there are more players than the current page size.
+
+<Tip>
+  Set **Cantidad** to 50 and use the **Top** view for a full-screen tournament broadcast. Set it to 10 and use the **List** view for quick score loading during a live session.
+</Tip>
+
+## Habbo Avatars
+
+Every player avatar is fetched directly from the habbo.es imaging API using the player's stored username:
+
+```
+https://www.habbo.es/habbo-imaging/avatarimage?user={username}&direction=3&head_direction=3&gesture=std&size=m&headonly=1
+```
+
+Avatar images are loaded client-side on render. If the habbo.es endpoint returns an error (for example, if the username does not match a real Habbo account), the image falls back to a generated placeholder from DiceBear so that the layout is never broken.
