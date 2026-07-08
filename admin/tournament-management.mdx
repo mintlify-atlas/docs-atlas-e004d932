@@ -15,20 +15,20 @@ Before the first game is played, fill in the four configuration fields in the **
 ### Fields
 
 <CardGroup cols={2}>
-  <Card title="Total Prize" icon="trophy">
+  <Card title="Total Prize" icon="trophy" href="/admin/dado-admin">
     A free-text string that labels the season's prize pool. Displayed prominently on the public info panel.
 
     **Default:** `3000 USDT`
   </Card>
-  <Card title="Qualifying Count" icon="users">
+  <Card title="Qualifying Count" icon="users" href="/admin/dado-admin">
     The number of top-ranked players who advance from this Dado. Shown to all participants.
 
     **Default:** `12`
   </Card>
-  <Card title="Rules" icon="list">
+  <Card title="Rules" icon="list" href="/admin/dado-admin">
     One rule per line. Each non-empty line becomes a separate item in the `rules` string array on the Dado document.
   </Card>
-  <Card title="Schedule" icon="calendar">
+  <Card title="Schedule" icon="calendar" href="/admin/dado-admin">
     One schedule entry per line. Each non-empty line becomes a separate item in the `schedule` string array.
   </Card>
 </CardGroup>
@@ -96,7 +96,7 @@ When a season ends, the Dado Admin initiates a **tournament reset**. This sets n
     ```
   </Step>
   <Step title="Submit the reset">
-    Click **Confirmar y Reiniciar**. HADOS executes a single Firestore batch write that updates the Dado document and every user in the Dado atomically:
+    Click **Iniciar Torneo**. HADOS executes a single Firestore batch write that updates the Dado document and every user in the Dado atomically:
 
     ```typescript
     const batch = writeBatch(db);

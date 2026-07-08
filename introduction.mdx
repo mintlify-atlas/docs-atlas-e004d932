@@ -17,22 +17,22 @@ Running a dice tournament inside Habbo Hotel has always meant spreadsheets, Disc
 ## Key Features
 
 <CardGroup cols={2}>
-  <Card title="Real-Time Leaderboards" icon="trophy">
+  <Card title="Real-Time Leaderboards" icon="trophy" href="/guides/leaderboard">
     Firestore `onSnapshot` listeners push every point change to all connected clients the moment a score is written. The leaderboard re-sorts and recalculates ranks without a page refresh. Previous rank deltas (↑ / ↓) are stored per player so movement is always visible.
   </Card>
-  <Card title="Role-Based Access Control" icon="shield">
+  <Card title="Role-Based Access Control" icon="shield" href="/concepts/roles">
     Four distinct roles gate every action in the app: **global_admin** controls the entire platform; **dado_admin** owns a single Dado; **intermediario** can post and adjust points; **jugador** (player) has read-only access to their leaderboard.
   </Card>
-  <Card title="Multi-Dado Support" icon="dice-5">
+  <Card title="Multi-Dado Support" icon="dice-5" href="/concepts/dados">
     A single HADOS deployment can host unlimited independent tournament groups. Each Dado has its own player roster, administrator, intermediaries, rules, schedule, prize pool, and point history. Players and admins switch between Dados from the navbar dropdown.
   </Card>
-  <Card title="Habbo Avatar Integration" icon="user">
+  <Card title="Habbo Avatar Integration" icon="user" href="/architecture">
     Every player card and leaderboard row pulls a live Habbo avatar image directly from the `habbo.es` imaging API using the player's in-game username. Avatars load automatically when a user registers or an intermediary adds a new competitor.
   </Card>
-  <Card title="Tournament Lifecycle Management" icon="calendar">
+  <Card title="Tournament Lifecycle Management" icon="calendar" href="/concepts/tournaments">
     Dado admins can start a fresh tournament at any time: set a start date, an end date, and confirm a reset — all points drop to zero while the player roster is preserved. Rules, schedules, prize amounts, and qualifying player counts are all editable from the Dado Admin panel.
   </Card>
-  <Card title="Intermediary Workflow" icon="users">
+  <Card title="Intermediary Workflow" icon="users" href="/guides/points">
     Intermediaries are trusted scorekeepers promoted from the player pool by a Dado admin. They can add or subtract points from any competitor using quick-action buttons (+10, +50) or a precise modal with real-time point preview. They cannot access admin configuration panels.
   </Card>
 </CardGroup>

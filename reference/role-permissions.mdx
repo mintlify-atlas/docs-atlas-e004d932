@@ -1,7 +1,7 @@
 ---
-title: "HADOS Role-Based Access Control and Permissions"
+title: "HADOS Role Permissions: Four-Tier RBAC Full Reference"
 sidebarTitle: "Permissions"
-description: "Complete reference for HADOS's four-tier RBAC system — global_admin, dado_admin, intermediario, and jugador — including permission matrix, role resolution logic, and elevation flows."
+description: "Reference for HADOS's four-tier RBAC — global_admin, dado_admin, intermediario, jugador — with permission matrix and role resolution logic."
 ---
 
 HADOS enforces a four-tier role-based access control (RBAC) model. Every user has a **stored role** written to their `HabboUser.role` field in Firestore, and an **effective role** computed at runtime by `getActiveRole()` for the currently selected Dado. These two values can differ: for example, a `jugador` whose stored role is `jugador` becomes effectively a `dado_admin` for a Dado where `Dado.adminId` matches their Firebase Auth UID.
@@ -11,16 +11,16 @@ HADOS enforces a four-tier role-based access control (RBAC) model. Every user ha
 ## Roles overview
 
 <CardGroup cols={2}>
-  <Card title="global_admin" icon="shield">
+  <Card title="global_admin" icon="shield" href="/admin/global-admin">
     The highest privilege tier. Manages the entire HADOS instance — creates Dados, assigns Dado Admins, and can view all users across every Dado. Only one or a handful of trusted operators should hold this role.
   </Card>
-  <Card title="dado_admin" icon="star">
+  <Card title="dado_admin" icon="star" href="/admin/dado-admin">
     Owner of a specific Dado. Configures tournament info, rules, schedule, prize pool, and qualifying count. Can reset tournament scores, promote players to `intermediario`, and demote them back to `jugador`.
   </Card>
-  <Card title="intermediario" icon="users">
+  <Card title="intermediario" icon="users" href="/guides/points">
     Tournament staff within a Dado. Can add new players manually and modify point totals, but cannot change any configuration or role assignments.
   </Card>
-  <Card title="jugador" icon="user">
+  <Card title="jugador" icon="user" href="/guides/leaderboard">
     A regular tournament participant. Read-only access to the leaderboard and tournament info. Cannot modify any data.
   </Card>
 </CardGroup>
@@ -35,7 +35,7 @@ HADOS enforces a four-tier role-based access control (RBAC) model. Every user ha
 | View tournament info / rules / schedule | ✓ | ✓ | ✓ | ✓ |
 | Add or subtract points | ✓ | ✓ | ✓ | ✗ |
 | Create player (manual add) | ✓ | ✓ | ✓ | ✗ |
-| Promote / demote roles (`jugador` ↔ `intermediario`) | ✗ | ✓ | ✗ | ✗ |
+| Promote / demote roles (`jugador` ↔ `intermediario`) | ✓ | ✓ | ✗ | ✗ |
 | Configure tournament info, rules, schedule, prize | ✗ | ✓ | ✗ | ✗ |
 | Reset tournament scores (start new tournament) | ✗ | ✓ | ✗ | ✗ |
 | Create a new Dado | ✓ | ✗ | ✗ | ✗ |
@@ -149,9 +149,9 @@ batch.update(doc(db, 'users', adminUser.id), {
 await batch.commit();
 ```
 
-### Dado Admin promotes/demotes intermediarios
+### Dado Admin and Global Admin promote/demote intermediarios
 
-A `dado_admin` can toggle any `jugador` in their Dado to `intermediario` (and back) with a simple `updateDoc`:
+Both `dado_admin` and `global_admin` can toggle any `jugador` in the active Dado to `intermediario` (and back). The Intermediarios tab and the Dado Admin panel both gate this action behind `getActiveRole() === 'global_admin' || getActiveRole() === 'dado_admin'`. The write itself is a simple `updateDoc`:
 
 ```typescript
 // Promote to intermediario
@@ -178,9 +178,7 @@ This operation is a single-document write — no batch required because only one
 
   ```typescript
   // Profile auto-recovery logic (App.tsx — onAuthStateChanged)
-  const recoveryRole = user.email === 'vasquezrivero92@gmail.com'
-    ? 'global_admin'
-    : 'jugador';
+  role: user.email === 'vasquezrivero92@gmail.com' ? 'global_admin' : 'jugador'
   ```
 </Note>
 

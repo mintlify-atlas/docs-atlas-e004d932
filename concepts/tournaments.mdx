@@ -1,7 +1,7 @@
 ---
 title: "Tournaments — Lifecycle, Scoring & Rank Tracking"
 sidebarTitle: "Tournaments"
-description: "Understand how HADOS models a tournament inside a Dado: setup, active scoring, real-time rank tracking, and the irreversible reset that starts a new edition."
+description: "How HADOS models a tournament inside a Dado: setup, active scoring, real-time rank tracking, and the irreversible reset that starts a new edition."
 ---
 
 In HADOS, a **tournament** is not a separate database entity — it is a phase of a [Dado](/concepts/dados). All tournament configuration (dates, prize, rules, schedule, qualifying count) is stored directly on the Dado document, and each player's score and rank are stored on their individual `HabboUser` profile with `dadoId` linking them to the correct Dado. This means that at any moment, opening a Dado gives you the complete live state of its current tournament.
@@ -50,7 +50,7 @@ In HADOS, a **tournament** is not a separate database entity — it is a phase o
 
     1. Set a new **start date**.
     2. Set a new **end date**.
-    3. Type `REINICIAR` (case-insensitive) into the confirmation field.
+    3. Type `REINICIAR` into the confirmation field (the check normalizes input to uppercase before comparing).
 
     On submission, a single Firestore batch write updates the Dado document's `startDate` and `endDate`, then iterates every player in the Dado and sets their `points`, `previousRank`, and `currentRank` all to `0` / `1` / `1` respectively. The player roster is preserved — only scores and dates change.
   </Step>

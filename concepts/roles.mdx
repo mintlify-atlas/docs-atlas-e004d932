@@ -1,5 +1,5 @@
 ---
-title: "Roles & Permissions — HADOS Four-Tier RBAC"
+title: "Roles & Permissions — HADOS Access Control System"
 sidebarTitle: "Roles"
 description: "HADOS uses four hierarchical roles — global_admin, dado_admin, intermediario, and jugador — to control what each user can see and do inside a Dado."
 ---
@@ -9,16 +9,16 @@ HADOS enforces a **four-tier role-based access control (RBAC)** system. Every au
 ## The four roles at a glance
 
 <CardGroup cols={2}>
-  <Card title="global_admin" icon="shield-halved" color="#ef4444">
+  <Card title="global_admin" icon="shield-halved" href="/admin/global-admin" color="#ef4444">
     Full platform access. Creates and manages all Dados, assigns Dado Admins, and can inspect every user across every Dado. Not bound to any `dadoId`.
   </Card>
-  <Card title="dado_admin" icon="star" color="#ffd700">
+  <Card title="dado_admin" icon="star" href="/admin/dado-admin" color="#ffd700">
     Manages a single assigned Dado. Configures tournament settings, creates and manages players, promotes Intermediarios, and can reset scores to start a new tournament.
   </Card>
-  <Card title="intermediario" icon="circle-plus" color="#9d4edd">
+  <Card title="intermediario" icon="circle-plus" href="/guides/points" color="#9d4edd">
     Operational staff within a Dado. Can add or subtract points from players and create new player entries — but cannot change tournament configuration or reset scores.
   </Card>
-  <Card title="jugador" icon="user" color="#8c8c9e">
+  <Card title="jugador" icon="user" href="/guides/leaderboard" color="#8c8c9e">
     Read-only participant. Can view the leaderboard, tournament info, rules, and schedule for their Dado. Cannot modify any data.
   </Card>
 </CardGroup>

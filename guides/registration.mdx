@@ -1,5 +1,5 @@
 ---
-title: "Creating Your HADOS Account and Signing In"
+title: "HADOS Registration: Create Your Account and Sign In"
 sidebarTitle: "Registration"
 description: "Learn how players and admins register on HADOS using their Habbo nickname, email, and password — and what happens to your account right after sign-up."
 ---
@@ -27,21 +27,23 @@ HADOS uses email and password authentication backed by Firebase. Every person wh
     | Field | Value |
     |---|---|
     | `username` | Your Habbo nickname |
+    | `email` | Your registration email |
     | `role` | `jugador` |
     | `points` | `0` |
     | `currentRank` | `1` |
     | `previousRank` | `1` |
-    | `dadoId` | *(not set)* |
+    | `avatarUrl` | Generated from Habbo imaging API (see below) |
+    | `dadoId` | *(not set — assigned later by admin)* |
 
     A success banner reading **"¡Cuenta registrada con éxito!"** confirms that your account is ready.
   </Step>
 </Steps>
 
 <Note>
-  Your avatar URL is generated automatically at registration time using the Habbo imaging API:
+  Your avatar URL is generated automatically at registration time using the Habbo imaging API. The username is URI-encoded to handle special characters safely:
 
-  ```
-  https://www.habbo.es/habbo-imaging/avatarimage?user={username}&direction=3&head_direction=3&gesture=std&size=m
+  ```text
+  https://www.habbo.es/habbo-imaging/avatarimage?user=<encodeURIComponent(username)>&direction=3&head_direction=3&gesture=std&size=m
   ```
 
   This URL is stored in the `avatarUrl` field of your Firestore profile. It is fetched every time your row appears in the leaderboard — no manual upload is needed.

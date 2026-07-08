@@ -1,7 +1,7 @@
 ---
-title: "HADOS Firestore Collections and Query Patterns"
+title: "HADOS Firestore Collections, Queries, and Batch Writes"
 sidebarTitle: "Collections"
-description: "Reference for HADOS's two Firestore collections — users and dados — covering document paths, real-time listeners, key queries, batch writes, and recommended security rules."
+description: "Reference for HADOS's two Firestore collections — users and dados — covering document paths, real-time listeners, key queries, and batch writes."
 ---
 
 HADOS stores all tournament state in exactly two Firestore top-level collections: **`users`** and **`dados`**. Both collections use real-time `onSnapshot` listeners so every connected client — leaderboard viewers, intermediaries, and admins — sees updates the moment a write is committed. This page documents the document paths, listener patterns, key queries, and batch-write operations used by the application.

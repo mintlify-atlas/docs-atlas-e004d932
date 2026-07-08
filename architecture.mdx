@@ -9,22 +9,22 @@ HADOS is a single-page application (SPA) built with React 19 and TypeScript, bun
 ## Tech Stack
 
 <CardGroup cols={2}>
-  <Card title="React 19 + TypeScript" icon="code">
+  <Card title="React 19 + TypeScript" icon="code" href="/reference/data-models">
     The entire UI is a single `App.tsx` component tree. React 19's concurrent renderer manages the leaderboard, modals, admin panels, and auth screens. TypeScript enforces strict typing across all Firestore document shapes (`HabboUser`, `Dado`) and component state.
   </Card>
-  <Card title="Vite 8" icon="bolt">
+  <Card title="Vite 8" icon="bolt" href="/configuration/deployment">
     Vite drives both development (HMR on `localhost:5173`) and production builds. The build pipeline runs the TypeScript compiler first (`tsc -b`) then Vite's Rollup-based bundler, emitting optimized assets into the `dist/` directory.
   </Card>
-  <Card title="Firebase SDK 12" icon="database">
+  <Card title="Firebase SDK 12" icon="database" href="/configuration/firebase">
     Firebase provides both Firestore (document database with real-time listeners) and Authentication (email/password sign-in). The SDK is imported modularly — only the specific functions used are bundled, keeping the output lean.
   </Card>
-  <Card title="Node.js Static Server" icon="server">
+  <Card title="Node.js Static Server" icon="server" href="/configuration/deployment">
     `server.js` is a dependency-free Node.js HTTP server that serves the Vite `dist/` output in production. It handles MIME types for all standard web assets and implements SPA fallback routing so deep links never return a 404.
   </Card>
-  <Card title="Lucide React 1.23" icon="layers">
+  <Card title="Lucide React 1.23" icon="layers" href="/reference/data-models">
     All icons throughout the application — navigation, buttons, badges, modals — come from Lucide React. Icons are imported individually, ensuring tree-shaking keeps the bundle small.
   </Card>
-  <Card title="Outfit Font" icon="type">
+  <Card title="Outfit Font" icon="type" href="/configuration/environment">
     The design uses the Outfit typeface (Google Fonts) loaded via `@import` in `index.css`. CSS custom properties define the full design token system: colors, backgrounds, borders, and typography.
   </Card>
 </CardGroup>
@@ -191,13 +191,13 @@ Roles are set at the moment a user document is written to Firestore during regis
 
 Every player's avatar is fetched directly from the Habbo Spain imaging API. The URL pattern is:
 
-```
+```text
 https://www.habbo.es/habbo-imaging/avatarimage?user={username}&direction=3&head_direction=3&gesture=std&size=m
 ```
 
 For head-only thumbnails used in compact leaderboard rows and the navbar, the `headonly=1` parameter is appended:
 
-```
+```text
 https://www.habbo.es/habbo-imaging/avatarimage?user={username}&direction=3&head_direction=3&gesture=std&size=m&headonly=1
 ```
 

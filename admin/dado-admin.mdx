@@ -29,7 +29,7 @@ Players are added manually by entering their **Habbo nickname**. HADOS uses the 
 
 <Steps>
   <Step title="Open the Add Player modal">
-    In the Dado Admin panel, click **Agregar Jugador**. The creation modal opens.
+    In the Dado Admin panel, click **Crear Usuario**. The creation modal opens.
   </Step>
   <Step title="Enter the Habbo nickname">
     Type the player's exact Habbo username in the **Nickname** field.
@@ -42,7 +42,7 @@ Players are added manually by entering their **Habbo nickname**. HADOS uses the 
     If the player carries over points from a previous stage, enter them in **Puntos Iniciales**. The default is `0`. Negative values are coerced to `0`.
   </Step>
   <Step title="Save the player">
-    Click **Guardar**. The `handleCreateUser` function writes a new document to the `users` Firestore collection and recalculates ranks for every player in the Dado in the same batch:
+    Click **Crear Usuario**. The `handleCreateUser` function writes a new document to the `users` Firestore collection and recalculates ranks for every player in the Dado in the same batch:
 
     ```typescript
     const newUser = {
@@ -135,16 +135,13 @@ Click **Guardar Configuración** to persist all four fields at once.
 
 ## Viewing the Member List
 
-The member list in the Dado Admin panel shows every player registered to your Dado. The table includes:
+The member list in the Dado Admin panel shows every player registered to your Dado. The table includes four columns:
 
-- **Avatar** — fetched live from Habbo imaging
-- **Username** — the Habbo nickname
-- **Points** — current tournament score
-- **Rank** — current position and rank-change indicator (↑ ↓ —)
-- **Role badge** — shows `jugador` or `intermediario` with a one-click toggle
+- **Usuario** — the Habbo nickname
+- **Email** — the dummy email address assigned when the player was created
+- **Rol Actual** — a colour-coded badge showing the player's current role (`jugador`, `intermediario`, or `dado_admin`)
+- **Modificar Rol** — two buttons, **Hacer Intermediario** and **Hacer Jugador**, for toggling the player's operational role
 
-The list updates in real time via a Firestore `onSnapshot` listener scoped to `where('dadoId', '==', activeDado.id)`. Any point change made by an intermediario appears instantly for all viewers.
+For any user whose role is `dado_admin`, the buttons are replaced with the label **"Propietario del Dado"** — those accounts cannot be demoted from this panel.
 
-<Tip>
-  Use the search bar above the list to quickly find a specific player by nickname. Pagination controls let you adjust how many rows are shown at once.
-</Tip>
+The list updates in real time via a Firestore `onSnapshot` listener scoped to `where('dadoId', '==', activeDado.id)`. Any change made by any admin appears instantly for all viewers.

@@ -1,5 +1,5 @@
 ---
-title: "Deploying HADOS to Production Environments"
+title: "How to Build and Deploy HADOS to a Production Server"
 sidebarTitle: "Deployment"
 description: "Build HADOS into a static SPA, serve it with the included Node.js server or a CDN host, and lock down Firestore security rules before going live."
 ---
@@ -79,10 +79,10 @@ node server.js                     # defaults to port 8080
 Because the build output is pure static files, HADOS can be deployed to any CDN-backed static host without `server.js`. The SPA rewrite rule must be configured on whichever host you choose.
 
 <CardGroup cols={2}>
-  <Card title="Firebase Hosting" icon="fire">
+  <Card title="Firebase Hosting" icon="fire" href="https://firebase.google.com/docs/hosting">
     The natural choice — your app and its backend live in the same Firebase project. Firebase Hosting provides a global CDN, automatic HTTPS, and a one-command deploy via the Firebase CLI.
   </Card>
-  <Card title="Vercel / Netlify / Cloudflare Pages" icon="globe">
+  <Card title="Vercel / Netlify / Cloudflare Pages" icon="globe" href="https://vitejs.dev/guide/static-deploy">
     All three platforms auto-detect Vite projects, run `npm run build`, and deploy `dist/` automatically. Configure the SPA rewrite so all routes return `index.html`.
   </Card>
 </CardGroup>

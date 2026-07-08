@@ -1,5 +1,5 @@
 ---
-title: "Environment Variables and Local Dev Setup"
+title: "Configure HADOS Environment Variables and npm Scripts"
 sidebarTitle: "Environment"
 description: "Configure your local development environment, manage Firebase credentials with Vite env variables, and understand every npm script available in HADOS."
 ---
@@ -32,7 +32,7 @@ All development and build tasks are defined in `package.json`:
 |--------|---------|---------|
 | `dev` | `vite` | Starts the Vite development server with HMR on `http://localhost:5173`. |
 | `build` | `tsc -b && vite build` | Type-checks with TypeScript first, then bundles the app into `dist/`. |
-| `lint` | `oxlint` | Runs the Oxlint linter with React Hooks and TypeScript rules enabled. |
+| `lint` | `oxlint` | Runs the Oxlint linter against the codebase to catch errors and enforce code style. |
 | `preview` | `vite preview` | Serves the `dist/` build locally to verify the production bundle. |
 
 ```bash

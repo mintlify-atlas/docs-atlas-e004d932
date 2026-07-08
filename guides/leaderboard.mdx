@@ -1,5 +1,5 @@
 ---
-title: "Navigating the HADOS Tournament Leaderboard"
+title: "Navigating the HADOS Leaderboard: Views and Filters"
 sidebarTitle: "Leaderboard"
 description: "Understand how to read, filter, and switch views on the HADOS leaderboard — including the podium, rank delta indicators, info tabs, and Dado switcher."
 ---
@@ -104,10 +104,12 @@ Use the **"Cantidad"** selector (options: 10, 20, 50) to control how many player
 
 ## Habbo Avatars
 
-Every player avatar is fetched directly from the habbo.es imaging API using the player's stored username:
+Every player avatar is loaded client-side from the habbo.es imaging API. The `avatarUrl` stored in Firestore at registration uses the full-body format:
 
-```
-https://www.habbo.es/habbo-imaging/avatarimage?user={username}&direction=3&head_direction=3&gesture=std&size=m&headonly=1
+```text
+https://www.habbo.es/habbo-imaging/avatarimage?user=<encodeURIComponent(username)>&direction=3&head_direction=3&gesture=std&size=m
 ```
 
-Avatar images are loaded client-side on render. If the habbo.es endpoint returns an error (for example, if the username does not match a real Habbo account), the image falls back to a generated placeholder from DiceBear so that the layout is never broken.
+In the **List** and **Top** views, thumbnail slots render the head-only variant by appending `&headonly=1` dynamically at render time — this is not stored in the `avatarUrl` field.
+
+If the habbo.es endpoint returns an error (for example, if the username does not match a real Habbo account), the image falls back to a generated placeholder from DiceBear so that the layout is never broken.
